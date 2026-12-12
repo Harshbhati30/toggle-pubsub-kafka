@@ -102,6 +102,16 @@ Pub/Sub from asking for Google credentials when you run on Kafka.
 
 ---
 
+## 3b. Partitions (Kafka profile only)
+
+`toggle/order-service` has `KafkaTopicConfig` (active only on profile `kafka`). It declares the topic
+`order-events` with the partition count from `kafka.topic.partitions` (default 3, set in `application-kafka.properties`).
+On startup Spring creates the topic, or adds partitions if it already exists with fewer. Kafka can only
+**increase** partitions. Pub/Sub has no partitions, so this does nothing on the `pubsub` profile.
+
+After the partition count changes, restart the consumer services so their consumer groups pick up the new partitions.
+Check with: `bin\windows\kafka-topics.bat --bootstrap-server localhost:9092 --describe --topic order-events`
+
 ## 4. How to test the toggle
 
 1. **Pub/Sub round:** start the four services with profile `pubsub` (the default), in order payment, inventory, notification, order.
