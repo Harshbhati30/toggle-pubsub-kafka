@@ -47,6 +47,8 @@ tomorrow, the order service doesn't change at all.
 | Marks a message as done | Offset is committed automatically | `ack()` (or `nack()` to retry) |
 | Message after being read | Stays on disk until retention expires | Removed for that subscription after ack |
 
+> Deep dives with diagrams and code walkthroughs: [docs/KAFKA.md](docs/KAFKA.md) and [docs/PUBSUB.md](docs/PUBSUB.md)
+
 ## 3. Who does what
 
 ### The message: `OrderPlacedEvent`
